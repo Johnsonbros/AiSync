@@ -1,0 +1,199 @@
+:root {
+  --bg: #f4f6f8;
+  --panel: #ffffff;
+  --ink: #15202b;
+  --muted: #5b6875;
+  --line: #dde3ea;
+  --brand: #0b5cad;
+  --brand-ink: #ffffff;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.app {
+  max-width: 720px;
+  height: 100dvh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 18px;
+}
+
+header p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mode {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #e3effb;
+  color: var(--brand);
+}
+
+.mode[data-mode="scripted"] {
+  background: #fdf0d5;
+  color: #7a5200;
+}
+
+.mode[data-mode="offline"] {
+  background: #fde2e1;
+  color: #9b1c17;
+}
+
+main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.row {
+  display: flex;
+}
+
+.row.user {
+  justify-content: flex-end;
+}
+
+.bubble {
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.bubble.user {
+  background: var(--brand);
+  color: var(--brand-ink);
+  border-bottom-right-radius: 4px;
+}
+
+.bubble.assistant {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-bottom-left-radius: 4px;
+}
+
+.tool,
+.typing {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.error {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fde2e1;
+  color: #9b1c17;
+  font-size: 14px;
+}
+
+/* A2UI components take their look from the host page through these variables,
+   so the agent's UI matches the product without the agent choosing any styles. */
+.surface {
+  --a2ui-color-primary: var(--brand);
+  --a2ui-color-primary-hover: #094a8c;
+  --a2ui-color-on-primary: var(--brand-ink);
+  --a2ui-color-surface: var(--panel);
+  --a2ui-color-border: var(--line);
+  --a2ui-border-radius: 10px;
+  --a2ui-icon-font-family: "Material Icons";
+  width: 100%;
+  transition: opacity 0.2s;
+}
+
+.surface[data-locked="true"] {
+  opacity: 0.6;
+}
+
+.empty {
+  margin: auto;
+  text-align: center;
+  color: var(--muted);
+}
+
+.starters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.starters button {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.starters button:hover {
+  border-color: var(--brand);
+}
+
+.composer {
+  display: flex;
+  gap: 8px;
+  padding: 12px 20px 20px;
+  border-top: 1px solid var(--line);
+}
+
+.composer input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+  background: var(--panel);
+}
+
+.composer button {
+  padding: 0 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--brand);
+  color: var(--brand-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.composer button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

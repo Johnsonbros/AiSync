@@ -1,0 +1,37 @@
+{
+  "name": "aisync-intake-agent",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Prototype: a service-business intake agent that renders its own UI with A2UI over AG-UI.",
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c blue,green \"npm:dev:server\" \"npm:dev:web\"",
+    "dev:server": "tsx watch server/index.ts",
+    "dev:web": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test server/*.test.ts"
+  },
+  "dependencies": {
+    "@a2ui/markdown-it": "^0.2.5",
+    "@a2ui/react": "^0.17.0",
+    "@a2ui/web_core": "^0.17.0",
+    "@ag-ui/client": "^1.0.5",
+    "@ag-ui/core": "^1.0.5",
+    "@ag-ui/encoder": "^1.0.5",
+    "@anthropic-ai/sdk": "^1.18.0",
+    "material-icons": "^1.13.14",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}
